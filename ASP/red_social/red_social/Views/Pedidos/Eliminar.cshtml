@@ -1,0 +1,22 @@
+﻿@model red_social.Models.Pedido
+@{
+    ViewBag.Title = "Eliminar Pedido";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="card border-danger">
+    <div class="card-header bg-danger text-white">
+        <h4><i class="fa fa-trash me-2"></i>Eliminar Pedido</h4>
+    </div>
+    <div class="card-body">
+        <p>¿Estás seguro de que deseas eliminar este pedido?</p>
+        <p><strong>Pedido #:</strong> @Model.PedidoId</p>
+        <p><strong>Usuario:</strong> @Model.Usuario?.NombreUsuario</p>
+        <p><strong>Total:</strong> $@Model.Total.ToString("N2")</p>
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-danger">Eliminar</button>
+            @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-secondary ms-2" })
+        }
+    </div>
+</div>

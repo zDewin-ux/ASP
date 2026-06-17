@@ -1,0 +1,88 @@
+@model red_social.Models.Rol
+
+@{
+    ViewBag.Title = "Detalle de Rol";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <h1>@Model.NombreRol</h1>
+
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h3 class="panel-title">Información del Rol</h3>
+            </div>
+
+            <div class="panel-body">
+
+                <p>
+                    <strong>Id del Rol:</strong>
+                    @Model.RolId
+                </p>
+
+                <p>
+                    <strong>Nombre del Rol:</strong>
+                    @Model.NombreRol
+                </p>
+
+                <p>
+                    <strong>Descripción:</strong>
+                </p>
+
+                <p>
+                    @(string.IsNullOrEmpty(Model.Descripcion)
+                        ? "No registrada"
+                        : Model.Descripcion)
+                </p>
+
+                <p>
+                    <strong>Usuarios Asignados:</strong>
+                    <span class="badge">@(Model.Usuarios != null ? Model.Usuarios.Count : 0)</span>
+                </p>
+
+                @if (Model.Usuarios != null && Model.Usuarios.Count > 0)
+                {
+                    <p>
+                        <strong>Lista de Usuarios:</strong>
+                    </p>
+                    <ul class="list-group">
+                        @foreach (var usuario in Model.Usuarios)
+                        {
+                            <li class="list-group-item">
+                                @usuario.Nombres @usuario.Apellidos
+                                <small class="text-muted">(@usuario.Email)</small>
+                            </li>
+                        }
+                    </ul>
+                }
+
+                <p>
+                    <strong>Fecha de Creación:</strong>
+                    @Model.FechaCreacion.ToString("dd/MM/yyyy HH:mm")
+                </p>
+
+            </div>
+        </div>
+
+        <div style="margin-top:20px;">
+            @Html.ActionLink(
+                "Editar",
+                "Editar",
+                new { id = Model.RolId },
+                new { @class = "btn btn-warning" })
+
+            @Html.ActionLink(
+                "Eliminar",
+                "Eliminar",
+                new { id = Model.RolId },
+                new { @class = "btn btn-danger" })
+
+            @Html.ActionLink(
+                "Volver",
+                "Index",
+                null,
+                new { @class = "btn btn-default" })
+        </div>
+    </div>
+</div>

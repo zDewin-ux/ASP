@@ -1,0 +1,21 @@
+﻿@model red_social.Models.Oferta
+@{
+    ViewBag.Title = "Eliminar Oferta";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="card border-danger">
+    <div class="card-header bg-danger text-white">
+        <h4><i class="fa fa-trash me-2"></i>Eliminar Oferta</h4>
+    </div>
+    <div class="card-body">
+        <p>¿Estás seguro de que deseas eliminar esta oferta?</p>
+        <p><strong>Título:</strong> @Model.Titulo</p>
+        <p><strong>Empresa:</strong> @Model.PerfilEmpresa?.NombreEmpresa</p>
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-danger">Eliminar</button>
+            @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-secondary ms-2" })
+        }
+    </div>
+</div>

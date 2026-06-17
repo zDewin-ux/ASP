@@ -1,0 +1,36 @@
+﻿@model red_social.Models.Oferta
+@{
+    ViewBag.Title = "Detalle Oferta";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="card">
+    <div class="card-header bg-warning text-dark">
+        <h4><i class="fa fa-briefcase me-2"></i>@Model.Titulo</h4>
+    </div>
+    <div class="card-body">
+        <p><strong>Empresa:</strong> @Model.PerfilEmpresa?.NombreEmpresa</p>
+        <p><strong>Ubicación:</strong> @Model.Ubicacion</p>
+        <p><strong>Tipo de Contrato:</strong> @Model.TipoContrato</p>
+        <p><strong>Salario:</strong> $@Model.SalarioMinimo - $@Model.SalarioMaximo</p>
+        <p><strong>Estado:</strong> <span class="badge bg-success">@Model.Estado</span></p>
+        <p><strong>Vence:</strong> @Model.FechaVencimiento?.ToString("dd/MM/yyyy")</p>
+        <hr />
+        <p>@Model.Descripcion</p>
+        <hr />
+        <h5>Candidatos (@Model.Candidaturas.Count)</h5>
+        @foreach (var c in Model.Candidaturas)
+        {
+            <div class="card mb-2">
+                <div class="card-body py-2">
+                    <strong>@c.Usuario?.NombreUsuario</strong>
+                    <span class="badge bg-info ms-2">@c.Estado</span>
+                    <span class="text-muted ms-2">@c.FechaPostulacion.ToString("dd/MM/yyyy")</span>
+                </div>
+            </div>
+        }
+    </div>
+    <div class="card-footer">
+        @Html.ActionLink("Editar", "Editar", new { id = Model.OfertaId }, new { @class = "btn btn-warning me-2" })
+        @Html.ActionLink("Volver", "Index", null, new { @class = "btn btn-secondary" })
+    </div>
+</div>

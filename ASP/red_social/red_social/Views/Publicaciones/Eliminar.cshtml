@@ -1,0 +1,21 @@
+﻿@model red_social.Models.Publicacion
+@{
+    ViewBag.Title = "Eliminar Publicación";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="card border-danger">
+    <div class="card-header bg-danger text-white">
+        <h4><i class="fa fa-trash me-2"></i>Eliminar Publicación</h4>
+    </div>
+    <div class="card-body">
+        <p>¿Estás seguro de que deseas eliminar esta publicación?</p>
+        <p><strong>Contenido:</strong> @Model.Contenido</p>
+        <p><strong>Usuario:</strong> @Model.Usuario?.NombreUsuario</p>
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-danger">Eliminar</button>
+            @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-secondary ms-2" })
+        }
+    </div>
+</div>

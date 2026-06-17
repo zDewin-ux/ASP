@@ -1,0 +1,51 @@
+﻿@model red_social.Models.Oferta
+@{
+    ViewBag.Title = "Editar Oferta";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2><i class="fa fa-edit me-2"></i>Editar Oferta</h2>
+<div class="card mt-3">
+    <div class="card-body">
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Titulo)
+                @Html.TextBoxFor(m => m.Titulo, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.Titulo, "", new { @class = "text-danger" })
+            </div>
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Descripcion)
+                @Html.TextAreaFor(m => m.Descripcion, new { @class = "form-control", rows = 4 })
+                @Html.ValidationMessageFor(m => m.Descripcion, "", new { @class = "text-danger" })
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    @Html.LabelFor(m => m.Ubicacion)
+                    @Html.TextBoxFor(m => m.Ubicacion, new { @class = "form-control" })
+                </div>
+                <div class="col-md-6 mb-3">
+                    @Html.LabelFor(m => m.TipoContrato, "Tipo de Contrato")
+                    @Html.DropDownListFor(m => m.TipoContrato, new SelectList(new[] { "Tiempo completo", "Medio tiempo", "Freelance", "Prácticas" }), new { @class = "form-control" })
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    @Html.LabelFor(m => m.SalarioMinimo, "Salario Mínimo")
+                    @Html.TextBoxFor(m => m.SalarioMinimo, new { @class = "form-control", type = "number" })
+                </div>
+                <div class="col-md-6 mb-3">
+                    @Html.LabelFor(m => m.SalarioMaximo, "Salario Máximo")
+                    @Html.TextBoxFor(m => m.SalarioMaximo, new { @class = "form-control", type = "number" })
+                </div>
+            </div>
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Estado)
+                @Html.DropDownListFor(m => m.Estado, new SelectList(new[] { "Activa", "Cerrada", "Pausada" }), new { @class = "form-control" })
+            </div>
+            <button type="submit" class="btn btn-warning">Guardar</button>
+            @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-secondary ms-2" })
+        }
+    </div>
+</div>

@@ -1,0 +1,33 @@
+﻿@model IEnumerable<red_social.Models.Publicacion>
+@{
+    ViewBag.Title = "Publicaciones";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fa fa-file-alt me-2"></i>Publicaciones</h2>
+    @Html.ActionLink("Nueva Publicación", "Crear", null, new { @class = "btn btn-success" })
+</div>
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No hay publicaciones aún.</div>
+}
+else
+{
+    foreach (var p in Model)
+    {
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <h6 class="card-subtitle text-muted">@p.Usuario?.NombreUsuario — @p.FechaCreacion.ToString("dd/MM/yyyy")</h6>
+                    <span class="badge bg-success">@p.Estado</span>
+                </div>
+                <p class="card-text mt-2">@p.Contenido</p>
+                <div>
+                    @Html.ActionLink("Ver", "Detalle", new { id = p.PublicacionId }, new { @class = "btn btn-sm btn-primary me-1" })
+                    @Html.ActionLink("Editar", "Editar", new { id = p.PublicacionId }, new { @class = "btn btn-sm btn-warning me-1" })
+                    @Html.ActionLink("Eliminar", "Eliminar", new { id = p.PublicacionId }, new { @class = "btn btn-sm btn-danger" })
+                </div>
+            </div>
+        </div>
+    }
+}

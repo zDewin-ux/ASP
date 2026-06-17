@@ -1,0 +1,30 @@
+﻿@model red_social.Models.Pedido
+@{
+    ViewBag.Title = "Nuevo Pedido";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2><i class="fa fa-plus me-2"></i>Nuevo Pedido</h2>
+<div class="card mt-3">
+    <div class="card-body">
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Total)
+                @Html.TextBoxFor(m => m.Total, new { @class = "form-control", type = "number", step = "0.01" })
+                @Html.ValidationMessageFor(m => m.Total, "", new { @class = "text-danger" })
+            </div>
+            <div class="mb-3">
+                @Html.LabelFor(m => m.FechaEntrega, "Fecha de Entrega")
+                @Html.TextBoxFor(m => m.FechaEntrega, new { @class = "form-control", type = "date" })
+            </div>
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Observaciones)
+                @Html.TextAreaFor(m => m.Observaciones, new { @class = "form-control", rows = 3 })
+            </div>
+            <button type="submit" class="btn btn-success">Crear Pedido</button>
+            @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-secondary ms-2" })
+        }
+    </div>
+</div>

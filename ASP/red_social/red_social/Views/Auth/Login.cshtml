@@ -1,0 +1,138 @@
+@{
+    ViewBag.Title = "Iniciar Sesi&oacute;n";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Red Social Profesional</title>
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        :root{
+            --primary-1: #5B6DE6;
+            --primary-2: #7B61C5;
+            --bg: linear-gradient(135deg, var(--primary-1) 0%, var(--primary-2) 100%);
+            --card-bg: #ffffff;
+            --text-dark: #222;
+            --muted: #6c757d;
+        }
+
+        html,body{height:100%;}
+        body {
+            margin:0;
+            background: var(--bg);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+        }
+
+        .login-wrapper{
+            width:100%;
+            max-width:420px;
+            padding:28px;
+            box-sizing:border-box;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius:12px;
+            box-shadow: 0 12px 30px rgba(16,24,40,0.25);
+            padding:28px;
+            color:var(--text-dark);
+        }
+
+        .brand {
+            text-align:center;
+            margin-bottom:18px;
+        }
+
+        .brand h1{
+            margin:0;
+            font-size:22px;
+            letter-spacing:0.2px;
+            font-weight:700;
+        }
+
+        .brand p{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+        .form-group{margin-bottom:16px}
+        label{display:block;margin-bottom:6px;font-weight:600;color:#333;font-size:14px}
+        .form-control{width:100%;padding:10px 12px;border:1px solid #e6e6e6;border-radius:8px;font-size:14px;color:#222}
+        .form-control:focus{outline:none;border-color:rgba(91,109,230,0.9);box-shadow:0 6px 18px rgba(91,109,230,0.08)}
+
+        .btn-primary-custom{display:inline-block;width:100%;padding:10px;border-radius:8px;border:none;background:linear-gradient(90deg,var(--primary-1),var(--primary-2));color:#fff;font-weight:700;font-size:15px}
+        .btn-primary-custom:hover{opacity:0.98}
+
+        .links{text-align:center;margin-top:14px;color:var(--muted);font-size:13px}
+        .links a{color:var(--primary-1);text-decoration:none}
+        .links a:hover{text-decoration:underline}
+
+        .note{margin-top:18px;border-top:1px solid #f1f1f1;padding-top:12px;color:#8a8a8a;font-size:13px;text-align:center}
+
+        .alert-error{background:#fdecea;color:#7b1d1d;padding:10px;border-radius:8px;border:1px solid #f5c6cb;margin-bottom:14px}
+
+    </style>
+</head>
+<body>
+    <div class="login-wrapper">
+        <div class="card">
+            <div class="brand">
+                <h1>Red Social Profesional</h1>
+                <p>Inicia sesi&oacute;n para continuar</p>
+            </div>
+
+            @if (!string.IsNullOrEmpty(ViewBag.Error))
+            {
+                <div class="alert-error">
+                    <strong>Error:</strong> @Html.Encode(ViewBag.Error)
+                </div>
+            }
+
+            @if (!string.IsNullOrEmpty(ViewBag.DebugUser))
+            {
+                <div style="margin-bottom:12px;color:#555;font-size:12px;background:#f6f8fa;padding:8px;border-radius:6px;">
+                    <div><strong>Debug:</strong></div>
+                    <div>Usuario en BD: @Html.Encode(ViewBag.DebugUser)</div>
+                    <div>Activo: @Html.Encode(ViewBag.DebugActivo)</div>
+                    <div>Hash: <code style="font-size:11px">@Html.Encode(ViewBag.DebugHash)</code></div>
+                    <div>BCrypt.Verify: @Html.Encode(ViewBag.DebugVerify)</div>
+                </div>
+            }
+
+            @using (Html.BeginForm("Login", "Auth", FormMethod.Post, new { @class = "login-form" }))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="form-group">
+                    <label for="usuario">Usuario</label>
+                    <input type="text" id="usuario" name="usuario" class="form-control" placeholder="Ingresa tu usuario" required autocomplete="username" />
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Contrase&ntilde;a</label>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Ingresa tu contrase&ntilde;a" required autocomplete="current-password" />
+                </div>
+
+                <button type="submit" class="btn-primary-custom">Iniciar Sesi&oacute;n</button>
+            }
+
+            <div class="links">
+                <p>&iquest;No tienes cuenta? <a href="@Url.Action("Registro", "Auth")">Reg&iacute;strate aqu&iacute;</a></p>
+            </div>
+
+            <div class="note">
+                <div><strong>Credenciales de prueba</strong></div>
+                <div>Usuario: <code>admin</code></div>
+                <div>Contrase&ntilde;a: <code>admin123</code></div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

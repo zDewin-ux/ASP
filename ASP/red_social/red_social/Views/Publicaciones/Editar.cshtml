@@ -1,0 +1,26 @@
+﻿@model red_social.Models.Publicacion
+@{
+    ViewBag.Title = "Editar Publicación";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2><i class="fa fa-edit me-2"></i>Editar Publicación</h2>
+<div class="card mt-3">
+    <div class="card-body">
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Contenido, "Contenido")
+                @Html.TextAreaFor(m => m.Contenido, new { @class = "form-control", rows = 5 })
+                @Html.ValidationMessageFor(m => m.Contenido, "", new { @class = "text-danger" })
+            </div>
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Imagen, "URL de Imagen")
+                @Html.TextBoxFor(m => m.Imagen, new { @class = "form-control" })
+            </div>
+            <button type="submit" class="btn btn-warning">Guardar</button>
+            @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-secondary ms-2" })
+        }
+    </div>
+</div>

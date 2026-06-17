@@ -1,0 +1,56 @@
+﻿@{
+    ViewBag.Title = "Inicio";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="py-4">
+    <h2 class="fw-bold mb-1">Bienvenido</h2>
+    <p class="text-muted">Panel de control de la Red Social Profesional</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="card-header bg-primary text-white">
+                <i class="fa fa-users me-2"></i>Usuarios
+            </div>
+            <div class="card-body text-center">
+                <h1 class="display-4 fw-bold text-primary">@ViewBag.TotalUsuarios</h1>
+                @Html.ActionLink("Ver todos", "Index", "Usuarios", null, new { @class = "btn btn-outline-primary btn-sm" })
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="card-header bg-success text-white">
+                <i class="fa fa-file-alt me-2"></i>Publicaciones
+            </div>
+            <div class="card-body text-center">
+                <h1 class="display-4 fw-bold text-success">@ViewBag.TotalPublicaciones</h1>
+                @Html.ActionLink("Ver todas", "Index", "Publicaciones", null, new { @class = "btn btn-outline-success btn-sm" })
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="card-header bg-warning text-white">
+                <i class="fa fa-briefcase me-2"></i>Ofertas
+            </div>
+            <div class="card-body text-center">
+                <h1 class="display-4 fw-bold text-warning">@ViewBag.TotalOfertas</h1>
+                @Html.ActionLink("Ver todas", "Index", "Ofertas", null, new { @class = "btn btn-outline-warning btn-sm" })
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="card-header bg-danger text-white">
+                <i class="fa fa-shopping-cart me-2"></i>Pedidos
+            </div>
+            <div class="card-body text-center">
+                <h1 class="display-4 fw-bold text-danger">@ViewBag.TotalPedidos</h1>
+                @Html.ActionLink("Ver todos", "Index", "Pedidos", null, new { @class = "btn btn-outline-danger btn-sm" })
+            </div>
+        </div>
+    </div>
+</div>
